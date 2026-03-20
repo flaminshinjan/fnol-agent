@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #0A0C0F;
+  --bg-surface: #111318;
+  --bg-elevated: #1A1D24;
+  --accent-primary: #00C2FF;
+  --accent-warn: #F59E0B;
+  --accent-danger: #EF4444;
+  --accent-success: #10B981;
+  --text-primary: #F0F2F5;
+  --text-muted: #6B7280;
+  --border: #1F2937;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  color: var(--text-primary);
+  background: var(--bg-base);
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+/* Scanline overlay */
+.scanline-overlay::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  z-index: 9999;
+}
+
+.font-mono-clinical {
+  font-family: 'DM Mono', monospace;
+  font-feature-settings: "tnum";
+}
+
+.font-num {
+  font-feature-settings: "tnum";
+}
+
+/* Card focus glow */
+.card-glow:focus-within {
+  box-shadow: 0 0 0 1px var(--border), inset 0 0 20px rgba(0, 194, 255, 0.05);
+}
+
+/* Blinking status dot */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.status-dot {
+  animation: blink 2s ease-in-out infinite;
+}
+
+/* Entrance animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.4s ease-out forwards;
+}
+
+.animate-delay-1 { animation-delay: 0.05s; }
+.animate-delay-2 { animation-delay: 0.1s; }
+.animate-delay-3 { animation-delay: 0.15s; }
+.animate-delay-4 { animation-delay: 0.2s; }
