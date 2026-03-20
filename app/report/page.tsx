@@ -29,7 +29,7 @@ export default function ReportPage() {
 
     // Need to run analysis
     if (messages.length < 2) {
-      router.replace("/");
+      router.replace("/start");
       return;
     }
 
@@ -74,7 +74,7 @@ export default function ReportPage() {
 
   const handleStartNewClaim = () => {
     resetSession();
-    router.replace("/");
+    router.replace("/start");
   };
 
   const handleDownloadReport = () => {
@@ -87,7 +87,7 @@ export default function ReportPage() {
     return (
       <div className="min-h-screen flex flex-col">
         <header className="flex items-center justify-between px-6 py-4 border-b border-[var(--border)] bg-[var(--bg-surface)]">
-          <h1 className="font-mono-clinical text-lg">FNOL AGENT v1.0</h1>
+          <h1 className="font-mono-clinical text-lg">FNOL.AI v1.0</h1>
           <div className="flex items-center gap-2">
             <span className="status-dot w-2 h-2 rounded-full bg-[var(--accent-success)]" />
             <span className="text-xs text-[var(--text-muted)]">Online</span>
@@ -113,7 +113,7 @@ export default function ReportPage() {
     return (
       <div className="min-h-screen flex flex-col">
         <header className="flex items-center justify-between px-6 py-4 border-b border-[var(--border)] bg-[var(--bg-surface)]">
-          <h1 className="font-mono-clinical text-lg">FNOL AGENT v1.0</h1>
+          <h1 className="font-mono-clinical text-lg">FNOL.AI v1.0</h1>
         </header>
         <main className="flex-1 flex flex-col items-center justify-center p-8">
           <p className="text-[var(--accent-danger)] mb-4">{analysisError}</p>
@@ -141,7 +141,7 @@ export default function ReportPage() {
       {/* Left panel */}
       <aside className="hidden md:flex w-[35%] flex-col border-r border-[var(--border)] bg-[var(--bg-surface)] p-6">
         <div className="flex items-center justify-between mb-6">
-          <h1 className="font-mono-clinical text-lg">FNOL AGENT v1.0</h1>
+          <h1 className="font-mono-clinical text-lg">FNOL.AI v1.0</h1>
           <div className="flex items-center gap-2">
             <span className="status-dot w-2 h-2 rounded-full bg-[var(--accent-success)]" />
             <span className="text-xs text-[var(--text-muted)]">Online</span>
@@ -153,7 +153,7 @@ export default function ReportPage() {
       {/* Right panel - Report */}
       <main className="flex-1 overflow-y-auto p-6 md:p-12">
         <header className="md:hidden flex items-center justify-between mb-6">
-          <h1 className="font-mono-clinical text-base">FNOL AGENT v1.0</h1>
+          <h1 className="font-mono-clinical text-base">FNOL.AI v1.0</h1>
         </header>
         <FNOLReport
           report={reportData}

@@ -1,4 +1,4 @@
-# FNOL Agent — AI-Powered First Notice of Loss
+# FNOL.AI — AI-Powered First Notice of Loss
 
 An insurance claim intake system where users report incidents via a conversational AI agent. The agent dynamically adapts its questions based on claim type, extracts structured data, runs fraud signal detection, classifies severity, and generates a final FNOL report.
 

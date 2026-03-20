@@ -5,16 +5,16 @@
 @tailwind utilities;
 
 :root {
-  --bg-base: #0A0C0F;
-  --bg-surface: #111318;
-  --bg-elevated: #1A1D24;
-  --accent-primary: #00C2FF;
-  --accent-warn: #F59E0B;
-  --accent-danger: #EF4444;
-  --accent-success: #10B981;
-  --text-primary: #F0F2F5;
-  --text-muted: #6B7280;
-  --border: #1F2937;
+  --bg-base: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F1F5F9;
+  --accent-primary: #0284C7;
+  --accent-warn: #D97706;
+  --accent-danger: #DC2626;
+  --accent-success: #059669;
+  --text-primary: #0F172A;
+  --text-muted: #64748B;
+  --border: #E2E8F0;
 }
 
 * {
@@ -41,8 +41,8 @@ body {
     0deg,
     transparent,
     transparent 2px,
-    rgba(0, 0, 0, 0.03) 2px,
-    rgba(0, 0, 0, 0.03) 4px
+    rgba(0, 0, 0, 0.015) 2px,
+    rgba(0, 0, 0, 0.015) 4px
   );
   z-index: 9999;
 }
@@ -58,7 +58,7 @@ body {
 
 /* Card focus glow */
 .card-glow:focus-within {
-  box-shadow: 0 0 0 1px var(--border), inset 0 0 20px rgba(0, 194, 255, 0.05);
+  box-shadow: 0 0 0 1px var(--border), inset 0 0 20px rgba(2, 132, 199, 0.08);
 }
 
 /* Blinking status dot */

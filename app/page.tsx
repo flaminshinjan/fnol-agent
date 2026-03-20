@@ -1,82 +1,65 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import ClaimTypeCard from "@/components/ClaimTypeCard";
-import { useFNOL } from "@/context/FNOLContext";
-import type { ClaimType } from "@/lib/types";
+import Link from "next/link";
+import { ShieldCheck, MessageSquare, FileCheck, Zap } from "lucide-react";
 
-const CLAIM_TYPES: {
-  id: ClaimType;
-  icon: string;
-  label: string;
-  description: string;
-}[] = [
-  {
-    id: "auto",
-    icon: "🚗",
-    label: "Auto Accident",
-    description: "Collision, comprehensive, or liability claims",
-  },
-  {
-    id: "property",
-    icon: "🏠",
-    label: "Property Damage",
-    description: "Home, commercial, or natural disaster",
-  },
-  {
-    id: "health",
-    icon: "🏥",
-    label: "Health / Injury",
-    description: "Medical claims, workers comp, personal injury",
-  },
-  {
-    id: "other",
-    icon: "⚡",
-    label: "Other",
-    description: "Other types of claims or losses",
-  },
-];
-
-export default function HomePage() {
-  const router = useRouter();
-  const { setClaimType } = useFNOL();
-
-  const handleSelect = (type: ClaimType) => {
-    setClaimType(type);
-    router.push("/claim");
-  };
-
+export default function LandingPage() {
   return (
     <div className="min-h-screen flex flex-col">
-      {/* Top bar */}
       <header className="flex items-center justify-between px-6 py-4 border-b border-[var(--border)] bg-[var(--bg-surface)]">
-        <h1 className="font-mono-clinical text-lg">FNOL AGENT v1.0</h1>
-        <div className="flex items-center gap-2">
-          <span className="status-dot w-2 h-2 rounded-full bg-[var(--accent-success)]" />
-          <span className="text-xs text-[var(--text-muted)]">Online</span>
-        </div>
+        <h1 className="font-mono-clinical text-lg">FNOL.AI</h1>
+        <Link
+          href="/start"
+          className="px-5 py-2.5 rounded-lg bg-[var(--accent-primary)] text-white font-mono-clinical text-sm font-medium hover:opacity-90 transition-opacity"
+        >
+          Try now
+        </Link>
       </header>
 
-      {/* Main content */}
-      <main className="flex-1 flex items-center justify-center p-6 md:p-12">
-        <div className="w-full max-w-2xl">
-          <h2 className="font-mono-clinical text-2xl md:text-3xl text-[var(--text-primary)] mb-2 animate-fade-slide-up opacity-0" style={{ animationDelay: "0ms", animationFillMode: "forwards" }}>
-            What happened?
+      <main className="flex-1 flex flex-col items-center justify-center p-6 md:p-12">
+        <div className="w-full max-w-3xl text-center">
+          <h2 className="font-mono-clinical text-3xl md:text-4xl lg:text-5xl text-[var(--text-primary)] mb-4 font-medium tracking-tight">
+            AI-powered claim intake in minutes
           </h2>
-          <p className="text-[var(--text-muted)] mb-8 animate-fade-slide-up opacity-0" style={{ animationDelay: "50ms", animationFillMode: "forwards" }}>
-            Select the type of incident to begin your claim intake.
+          <p className="text-lg text-[var(--text-muted)] mb-12 max-w-2xl mx-auto">
+            Report incidents through a conversational AI agent. ARIA guides you through the process, extracts structured data, and generates your FNOL report.
           </p>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {CLAIM_TYPES.map((ct, i) => (
-              <ClaimTypeCard
-                key={ct.id}
-                icon={ct.icon}
-                label={ct.label}
-                description={ct.description}
-                onClick={() => handleSelect(ct.id)}
-                delay={100 + i * 80}
-              />
-            ))}
+          <Link
+            href="/start"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-[var(--accent-primary)] text-white font-mono-clinical text-base font-medium hover:opacity-90 transition-opacity"
+          >
+            Get started
+            <Zap className="h-4 w-4" />
+          </Link>
+
+          <div className="grid sm:grid-cols-3 gap-8 mt-20 text-left">
+            <div className="p-6 rounded-xl border border-[var(--border)] bg-[var(--bg-surface)]">
+              <div className="w-10 h-10 rounded-lg bg-[var(--accent-primary)]/10 flex items-center justify-center mb-4 text-[var(--accent-primary)]">
+                <MessageSquare className="h-5 w-5" />
+              </div>
+              <h3 className="font-mono-clinical font-medium text-[var(--text-primary)] mb-2">Conversational intake</h3>
+              <p className="text-sm text-[var(--text-muted)]">
+                Answer a few questions in plain language. No lengthy forms.
+              </p>
+            </div>
+            <div className="p-6 rounded-xl border border-[var(--border)] bg-[var(--bg-surface)]">
+              <div className="w-10 h-10 rounded-lg bg-[var(--accent-primary)]/10 flex items-center justify-center mb-4 text-[var(--accent-primary)]">
+                <ShieldCheck className="h-5 w-5" />
+              </div>
+              <h3 className="font-mono-clinical font-medium text-[var(--text-primary)] mb-2">Risk analysis</h3>
+              <p className="text-sm text-[var(--text-muted)]">
+                Fraud signals, severity classification, and settlement estimates.
+              </p>
+            </div>
+            <div className="p-6 rounded-xl border border-[var(--border)] bg-[var(--bg-surface)]">
+              <div className="w-10 h-10 rounded-lg bg-[var(--accent-primary)]/10 flex items-center justify-center mb-4 text-[var(--accent-primary)]">
+                <FileCheck className="h-5 w-5" />
+              </div>
+              <h3 className="font-mono-clinical font-medium text-[var(--text-primary)] mb-2">Report ready</h3>
+              <p className="text-sm text-[var(--text-muted)]">
+                Structured FNOL report with recommended next steps.
+              </p>
+            </div>
           </div>
         </div>
       </main>

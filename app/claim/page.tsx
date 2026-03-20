@@ -30,7 +30,7 @@ export default function ClaimPage() {
 
   useEffect(() => {
     if (!claimType) {
-      router.replace("/");
+      router.replace("/start");
       return;
     }
     // Auto-start: send initial trigger to get ARIA's first message
@@ -148,7 +148,7 @@ export default function ClaimPage() {
     <div className="min-h-screen flex flex-col md:flex-row">
       {/* Top bar - mobile */}
       <header className="md:hidden flex items-center justify-between px-4 py-3 border-b border-[var(--border)] bg-[var(--bg-surface)]">
-        <h1 className="font-mono-clinical text-base">FNOL AGENT v1.0</h1>
+        <h1 className="font-mono-clinical text-base">FNOL.AI v1.0</h1>
         <div className="flex items-center gap-2">
           <span className="status-dot w-2 h-2 rounded-full bg-[var(--accent-success)]" />
           <span className="text-xs text-[var(--text-muted)]">Online</span>
@@ -158,7 +158,7 @@ export default function ClaimPage() {
       {/* Left panel */}
       <aside className="w-full md:w-[35%] border-b md:border-b-0 md:border-r border-[var(--border)] bg-[var(--bg-surface)] p-6 flex flex-col">
         <div className="hidden md:flex items-center justify-between mb-6">
-          <h1 className="font-mono-clinical text-lg">FNOL AGENT v1.0</h1>
+          <h1 className="font-mono-clinical text-lg">FNOL.AI v1.0</h1>
           <div className="flex items-center gap-2">
             <span className="status-dot w-2 h-2 rounded-full bg-[var(--accent-success)]" />
             <span className="text-xs text-[var(--text-muted)]">Online</span>

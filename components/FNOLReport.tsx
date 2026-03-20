@@ -3,6 +3,7 @@
 import type { FNOLReport as FNOLReportType } from "@/lib/types";
 import SeverityBadge from "./SeverityBadge";
 import FraudRiskBadge from "./FraudRiskBadge";
+import { AlertTriangle, Check } from "lucide-react";
 
 interface FNOLReportProps {
   report: FNOLReportType;
@@ -90,14 +91,15 @@ export default function FNOLReport({
                 key={i}
                 className="flex items-start gap-2 text-sm text-[var(--accent-warn)]"
               >
-                <span className="text-[var(--accent-warn)]">⚠</span>
+                <AlertTriangle className="h-4 w-4 flex-shrink-0 text-[var(--accent-warn)]" />
                 {signal}
               </li>
             ))}
           </ul>
         ) : (
           <p className="text-sm text-[var(--accent-success)] flex items-center gap-2">
-            <span>✓</span> No anomalies detected
+            <Check className="h-4 w-4 flex-shrink-0" />
+            No anomalies detected
           </p>
         )}
       </div>
